@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { Card, Form, Button, Row, Col, ListGroup } from "react-bootstrap";
 import { useFinance } from "../context/FinanceContext";
+import { DEMO_EXPENSES, DEMO_BUDGETS } from "../data/demoData";
 
 const PreferencesPage: React.FC = () => {
-  const { settings, updateSettings, expenses, budgets } = useFinance();
+  const { settings, updateSettings, expenses, budgets, loadDemoData, clearExpenses, clearBudgets } = useFinance();
 
   // Profile Info
   const [name, setName] = useState(settings.name);
@@ -69,6 +70,21 @@ const PreferencesPage: React.FC = () => {
   const handleSave = () => {
     alert("Settings saved!");
     updateSettings({ currency, locale, categories, name, email });
+  };
+
+  const handleLoadDemo = () => {
+    const hasData = expenses.length > 0 || budgets.length > 0;
+    const confirmed = !hasData || window.confirm(
+      'This will replace your current expenses and budgets with demo data. Continue?'
+    );
+    if (confirmed) loadDemoData(DEMO_EXPENSES, DEMO_BUDGETS);
+  };
+
+  const handleClearAll = () => {
+    if (window.confirm('Are you sure you want to delete all expenses and budgets? This cannot be undone.')) {
+      clearExpenses();
+      clearBudgets();
+    }
   };
 
   return (
@@ -183,6 +199,24 @@ const PreferencesPage: React.FC = () => {
               </Button>
             </Col>
           </Row>
+        </Card.Body>
+      </Card>
+
+      {/* Demo Data */}
+      <Card className="mb-4">
+        <Card.Body>
+          <h4>Demo Data</h4>
+          <p className="text-muted mb-3">
+            Load 6 months of realistic sample data to explore all dashboard features, or wipe everything to start fresh.
+          </p>
+          <div className="d-flex gap-2">
+            <Button variant="outline-primary" onClick={handleLoadDemo}>
+              Load Demo Data
+            </Button>
+            <Button variant="outline-danger" onClick={handleClearAll}>
+              Clear All Data
+            </Button>
+          </div>
         </Card.Body>
       </Card>
 
