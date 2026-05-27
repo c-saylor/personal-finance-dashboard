@@ -39,6 +39,8 @@ interface FinanceContextType {
   updateBudget: (id: string, updatedBudget: Omit<Budget, 'id'>) => void;
   removeBudget: (id: string) => void;
   clearBudgets: () => void;
+
+  loadDemoData: (expenses: Expense[], budgets: Budget[]) => void;
 }
 
 const defaultSettings: FinanceSettings = {
@@ -148,6 +150,11 @@ export const FinanceProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   const clearBudgets = () => setBudgets([]);
 
+  const loadDemoData = (demoExpenses: Expense[], demoBudgets: Budget[]) => {
+    setExpenses(demoExpenses);
+    setBudgets(demoBudgets);
+  };
+
   return (
     <FinanceContext.Provider
       value={{
@@ -163,6 +170,7 @@ export const FinanceProvider: React.FC<{ children: ReactNode }> = ({ children })
         updateBudget,
         removeBudget,
         clearBudgets,
+        loadDemoData,
       }}
     >
       {children}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useFinance, Expense } from '../context/FinanceContext';
 import SpendingByCategoryChart from '../components/SpendingByCategoryChart';
 import ExpenseModal from '../components/ExpenseModal';
@@ -47,6 +48,18 @@ const Dashboard: React.FC = () => {
   return (
     <div className="dashboard container py-4">
       <h1 className="mb-4">Welcome back, {settings.name}!</h1>
+
+      {expenses.length === 0 && (
+        <div className="alert d-flex align-items-center justify-content-between mb-4" style={{ backgroundColor: '#f0f6f2', border: '1px solid #4A7C59', borderRadius: '8px', padding: '1rem 1.25rem' }}>
+          <div>
+            <strong>Your dashboard is empty.</strong>
+            <span className="text-muted ms-2">Add your first expense above, or load demo data to explore all features.</span>
+          </div>
+          <Link to="/preferences" className="btn btn-sm btn-outline-success ms-3 text-nowrap">
+            Load Demo Data
+          </Link>
+        </div>
+      )}
 
       <button onClick={() => setShowModal(true)} className="btn btn-success mb-4">
         + Add New Expense
